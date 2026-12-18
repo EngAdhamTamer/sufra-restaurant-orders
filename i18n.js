@@ -216,7 +216,7 @@ SUFRA.i18n = (function () {
 
     /* ---------- kitchen ---------- */
     'kds.title':        { en: 'Kitchen screen', ar: 'شاشة المطبخ' },
-    'kds.sub':          { en: 'Sufra · main branch', ar: 'سُفرة · الفرع الرئيسي' },
+    'kds.sub':          { en: 'Sufra · main branch, Cairo', ar: 'سُفرة · الفرع الرئيسي، القاهرة' },
     'kds.live':         { en: 'Live', ar: 'مباشر' },
     'kds.queue':        { en: 'in the queue', ar: 'في الطابور' },
     'kds.oldest':       { en: 'oldest order', ar: 'أقدم طلب' },

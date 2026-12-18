@@ -152,7 +152,7 @@ SUFRA.seed = function () {
   };
 
   return {
-    version: 2,
+    version: 3,
     lang: 'en',
     stations: SUFRA.kitchen.stations,
     createdAt: now,

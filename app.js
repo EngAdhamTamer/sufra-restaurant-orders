@@ -14,7 +14,7 @@ var S = (function () {
       const raw = localStorage.getItem(KEY);
       if (!raw) return SUFRA.seed();
       const parsed = JSON.parse(raw);
-      if (!parsed || parsed.version !== 2 || !Array.isArray(parsed.orders)) return SUFRA.seed();
+      if (!parsed || parsed.version !== 3 || !Array.isArray(parsed.orders)) return SUFRA.seed();
       return parsed;
     } catch (e) {
       return SUFRA.seed();
