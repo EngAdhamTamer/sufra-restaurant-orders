@@ -9,8 +9,8 @@ const L = (v) => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[SUFRA.i1
 SUFRA.brand = {
   name: { en: 'Sufra', ar: 'سُفرة' },
   latin: 'SUFRA',
-  phone: '+20 100 000 0152',
-  whatsapp: '201000000152',
+  phone: '',
+  whatsapp: '',
   hours: { en: 'Daily 11:00 AM to 2:00 AM', ar: 'يوميًا ١١:٠٠ ص — ٢:٠٠ ص' },
   deliveryTargetMin: 50,
   slotTargetMin: 55

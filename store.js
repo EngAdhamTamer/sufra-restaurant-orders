@@ -415,7 +415,7 @@
     }
     const order = st.orders.find(o => o.code.toLowerCase() === String(code).toLowerCase() || String(o.no) === String(code));
     if (!order) {
-      view.innerHTML = `<div class="wrap sec" style="max-width:560px"><div class="empty"><div class="big">🔍</div><h3>${esc(t('track.notfound.t'))}</h3><p>${esc(t('track.notfound.d', { p: SUFRA.brand.phone }))}</p><a class="btn btn-line" href="#/track">${esc(t('track.other'))}</a></div></div>`;
+      view.innerHTML = `<div class="wrap sec" style="max-width:560px"><div class="empty"><div class="big">🔍</div><h3>${esc(t('track.notfound.t'))}</h3><p>${esc(t('track.notfound.d'))}</p><a class="btn btn-line" href="#/track">${esc(t('track.other'))}</a></div></div>`;
       return;
     }
     view.innerHTML = `<div class="wrap sec" style="max-width:640px" id="trackRoot"></div>`;
@@ -488,7 +488,6 @@
 
       <div class="track-actions">
         <a class="btn btn-line" href="#/">${esc(t('track.again'))}</a>
-        <a class="btn btn-dark" href="https://wa.me/${SUFRA.brand.whatsapp}" target="_blank" rel="noopener">${esc(t('track.wa'))}</a>
       </div>`;
   }
 

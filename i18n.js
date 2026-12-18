@@ -130,7 +130,7 @@ SUFRA.i18n = (function () {
     'track.go':         { en: 'Track', ar: 'تتبع' },
     'track.try':        { en: 'Try one:', ar: 'للتجربة السريعة:' },
     'track.notfound.t': { en: 'No order with that code', ar: 'مفيش طلب بالكود ده' },
-    'track.notfound.d': { en: 'Check the code or call the branch on {p}.', ar: 'راجع الكود أو اتصل بالفرع على {p}.' },
+    'track.notfound.d': { en: 'Check the code and try again, or open the order from the menu.', ar: 'راجع الكود وجرب تاني، أو افتح الطلب من المنيو.' },
     'track.other':      { en: 'Try another code', ar: 'جرّب كود تاني' },
     'track.code':       { en: 'Order code', ar: 'كود الطلب' },
     'track.delivery':   { en: 'Delivery', ar: 'توصيل' },
@@ -333,7 +333,7 @@ SUFRA.i18n = (function () {
     /* ---------- footer ---------- */
     'foot.lede':        { en: 'A complete restaurant ordering system: a storefront, a live kitchen screen, a courier app and an owner dashboard. A demo built to be watched.', ar: 'نظام طلبات مطعم كامل: متجر للعميل، شاشة مطبخ لحظية، دليفري، ولوحة إدارة. نموذج تجريبي مبني بالكامل للعرض.' },
     'foot.wa':          { en: 'Order on WhatsApp', ar: 'اطلب على واتساب' },
-    'foot.fake':        { en: 'The number is fictional.', ar: 'الرقم وهمي للعرض.' },
+    'foot.fake':        { en: 'This demo has no real phone number and no WhatsApp line. The restaurant, the customers and the orders are fictional.', ar: 'النموذج ده مفيش فيه رقم تليفون حقيقي ولا خط واتساب. المطعم والعملاء والطلبات كلها وهمية.' },
     'foot.customer':    { en: 'For customers', ar: 'للعميل' },
     'foot.restaurant':  { en: 'For the restaurant', ar: 'للمطعم' },
     'foot.branches':    { en: 'Branches', ar: 'الفروع' },
