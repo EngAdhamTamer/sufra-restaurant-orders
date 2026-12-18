@@ -351,7 +351,7 @@
     const name = (draft.name || '').trim();
     const phone = (draft.phone || '').trim();
     if (name.length < 3) return S.toast(t('err.name'));
-    if (!/^01\d{9}$/.test(phone)) return S.toast(t('err.phone'));
+    if (!/^01\d{9}$/.test(phone) && !/^0{6}\d{3}$/.test(phone)) return S.toast(t('err.phone'));
     if (draft.mode === 'delivery' && !(draft.street || '').trim()) return S.toast(t('err.street'));
 
     const cand = candidate();
@@ -575,7 +575,7 @@
     const name = (bookDraft.name || '').trim();
     const phone = (bookDraft.phone || '').trim();
     if (name.length < 3) return S.toast(t('toast.name'));
-    if (!/^01\d{9}$/.test(phone)) return S.toast(t('err.phone'));
+    if (!/^01\d{9}$/.test(phone) && !/^0{6}\d{3}$/.test(phone)) return S.toast(t('err.phone'));
     const taken = S.state.bookings.filter(b => b.status !== 'canceled' && Math.abs(b.slot - bookDraft.slot) < 60000).length;
     if (taken >= SUFRA.tables.perSlot) return S.toast(t('toast.slot.full'));
     const code = 'TBL-' + S.state.nextBooking++;
