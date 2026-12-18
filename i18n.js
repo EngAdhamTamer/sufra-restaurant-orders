@@ -31,6 +31,8 @@ SUFRA.i18n = (function () {
     'hero.lede':        { en: 'Sufra works out the delivery time from the real kitchen queue: every dish has a prep time, every order holds its place on a station. What we quote is what we can keep.', ar: 'سُفرة بتحسب وقت التوصيل من زحمة المطبخ الحقيقية: كل صنف له وقت تحضير، وكل طلب واخد دوره في الطابور. اللي بنقوله هو اللي بنقدر نعمله.' },
     'hero.cta.menu':    { en: 'Order from the menu', ar: 'اطلب من المنيو' },
     'hero.cta.book':    { en: 'Book a table', ar: 'احجز ترابيزة' },
+    'hero.aside.h':     { en: 'On the menu tonight', ar: 'على المنيو الليلة' },
+    'hero.aside.link':  { en: 'See the full menu', ar: 'شوف المنيو كامل' },
     'hero.stat1':       { en: 'delivery if you order now', ar: 'توصيل متوقع لو طلبت الآن' },
     'hero.stat2':       { en: 'kitchen stations on the line', ar: 'محطات تحضير على الخط' },
     'hero.stat3':       { en: 'daily · Cairo, Egypt', ar: 'يوميًا · القاهرة، مصر' },

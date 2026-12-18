@@ -41,23 +41,35 @@
     const ref = SUFRA.engine.nowQuote(st, referenceOrder());
     const chef = SUFRA.menu.filter(m => m.chef);
     const pick = chef[0];
+    const heroDishes = ['m1', 'm4', 'm10'].map(id => SUFRA.menu.find(m => m.id === id)).filter(Boolean);
 
     view.innerHTML = `
     <section class="hero">
-      <img class="hero-img" src="./hero-grill.webp" alt="" width="1200" height="900">
+      <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-grain"></span></div>
       <div class="hero-in">
-        <span class="hero-badge"><i></i>${esc(t('hero.badge', { hours: L(SUFRA.brand.hours) }))}</span>
-        <h1>${esc(t('hero.h1a'))} <em>${esc(t('hero.h1b'))}</em></h1>
-        <p class="hero-lede">${esc(t('hero.lede'))}</p>
-        <div class="hero-cta">
-          <a class="btn btn-brand" href="#menu">${esc(t('hero.cta.menu'))}</a>
-          <a class="btn btn-ghost" href="#/book">${esc(t('hero.cta.book'))}</a>
+        <div class="hero-copy">
+          <span class="hero-badge"><i></i>${esc(t('hero.badge', { hours: L(SUFRA.brand.hours) }))}</span>
+          <h1>${esc(t('hero.h1a'))} <em>${esc(t('hero.h1b'))}</em></h1>
+          <p class="hero-lede">${esc(t('hero.lede'))}</p>
+          <div class="hero-cta">
+            <a class="btn btn-brand" href="#menu">${esc(t('hero.cta.menu'))}</a>
+            <a class="btn btn-ghost" href="#/book">${esc(t('hero.cta.book'))}</a>
+          </div>
+          <div class="hero-stats">
+            <div><b id="heroEta">${num(ref.etaMin)} ${esc(t('unit.min.short'))}</b><span>${esc(t('hero.stat1'))}</span></div>
+            <div><b>${num(load.stations)}</b><span>${esc(t('hero.stat2'))}</span></div>
+            <div><b>${esc(t('brand.hours.short'))}</b><span>${esc(t('hero.stat3'))}</span></div>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div><b id="heroEta">${num(ref.etaMin)} ${esc(t('unit.min.short'))}</b><span>${esc(t('hero.stat1'))}</span></div>
-          <div><b>${num(load.stations)}</b><span>${esc(t('hero.stat2'))}</span></div>
-          <div><b>${esc(t('brand.hours.short'))}</b><span>${esc(t('hero.stat3'))}</span></div>
-        </div>
+        <aside class="hero-aside" aria-label="${esc(t('hero.aside.h'))}">
+          <p class="hero-aside-h">${esc(t('hero.aside.h'))}</p>
+          ${heroDishes.map(d => `<a class="hero-dish" href="#menu">
+            <img src="${d.img}" alt="${esc(L(d.name))}" width="112" height="112" loading="lazy">
+            <span class="hd-name">${esc(L(d.name))}</span>
+            <span class="hd-price">${money(d.price)}</span>
+          </a>`).join('')}
+          <a class="hero-aside-link" href="#menu">${esc(t('hero.aside.link'))}</a>
+        </aside>
       </div>
     </section>
 
