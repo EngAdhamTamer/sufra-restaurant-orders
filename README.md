@@ -4,6 +4,8 @@ A restaurant ordering system demo, English first with a full Arabic version behi
 
 The idea the whole demo hangs on is an **honest delivery time**: the site quotes a time computed from the kitchen's actual queue, not a fixed number, and when the kitchen is loaded past what it can keep, it stops promising and offers the next realistic slot instead.
 
+The restaurant is set in **Cairo, Egypt**: the branch is on Abbas El Akkad St in Nasr City, and the five delivery areas are Cairo districts (Nasr City, Heliopolis, Maadi, Zamalek, Downtown).
+
 Built as a portfolio demo. The restaurant, the dishes, the prices, the customers, the phone number and the bookings are all fictional, there is no payment step, and no order leaves the page.
 
 Live demo: https://engadhamtamer.github.io/sufra-restaurant-orders/

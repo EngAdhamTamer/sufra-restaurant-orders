@@ -7,7 +7,7 @@ var SUFRA = window.SUFRA = window.SUFRA || {};
 SUFRA.i18n = (function () {
   const DICT = {
     /* ---------- chrome ---------- */
-    'brand.sub':        { en: 'Kitchen & orders · Ismailia', ar: 'مطبخ وطلبات · الإسماعيلية' },
+    'brand.sub':        { en: 'Kitchen & orders · Cairo, Egypt', ar: 'مطبخ وطلبات · القاهرة، مصر' },
     'demo.badge':       { en: 'Demo', ar: 'نموذج تجريبي' },
     'demo.screens':     { en: 'Screens', ar: 'شاشات النظام' },
     'nav.menu':         { en: 'Menu', ar: 'المنيو' },
@@ -33,7 +33,7 @@ SUFRA.i18n = (function () {
     'hero.cta.book':    { en: 'Book a table', ar: 'احجز ترابيزة' },
     'hero.stat1':       { en: 'delivery if you order now', ar: 'توصيل متوقع لو طلبت الآن' },
     'hero.stat2':       { en: 'kitchen stations on the line', ar: 'محطات تحضير على الخط' },
-    'hero.stat3':       { en: 'daily · Ismailia', ar: 'يوميًا · الإسماعيلية' },
+    'hero.stat3':       { en: 'daily · Cairo, Egypt', ar: 'يوميًا · القاهرة، مصر' },
 
     'kcard.live':       { en: 'Kitchen now', ar: 'المطبخ الآن' },
     'kcard.eta':        { en: 'A new order reaches you in', ar: 'طلب جديد يوصلك في' },
@@ -94,10 +94,10 @@ SUFRA.i18n = (function () {
     'cart.no.slots':    { en: 'No suitable slots in the next two hours. Try later or message us on WhatsApp.', ar: 'مفيش مواعيد مناسبة في الساعتين الجايين، جرّب بعدين أو كلمنا على واتساب.' },
     'cart.area':        { en: 'Area', ar: 'المنطقة' },
     'cart.street':      { en: 'Street and building', ar: 'الشارع والعمارة' },
-    'cart.street.ph':   { en: 'El-Thalathini St, building 14', ar: 'شارع الثلاثيني، عمارة ١٤' },
+    'cart.street.ph':   { en: 'Abbas El Akkad St, building 14', ar: 'شارع عباس العقاد، عمارة ١٤' },
     'cart.unit':        { en: 'Building / floor', ar: 'رقم العمارة / الدور' },
     'cart.unit.ph':     { en: '4 · floor 2', ar: '٤ · الدور ٢' },
-    'cart.pickup.note': { en: 'Pickup: Ismailia branch, El-Arba\'een St. We prepare it and you collect it from the counter.', ar: 'استلام: فرع الإسماعيلية · شارع الأربعين · هنجهز طلبك وتجي تاخده من الكاشير.' },
+    'cart.pickup.note': { en: 'Pickup: Cairo branch, Abbas El Akkad St. We prepare it and you collect it from the counter.', ar: 'استلام: فرع القاهرة · شارع عباس العقاد · هنجهز طلبك وتجي تاخده من الكاشير.' },
     'cart.name':        { en: 'Name', ar: 'الاسم' },
     'cart.name.ph':     { en: 'Your name', ar: 'اسمك' },
     'cart.phone':       { en: 'Mobile', ar: 'الموبايل' },
@@ -335,7 +335,7 @@ SUFRA.i18n = (function () {
     'foot.customer':    { en: 'For customers', ar: 'للعميل' },
     'foot.restaurant':  { en: 'For the restaurant', ar: 'للمطعم' },
     'foot.branches':    { en: 'Branches', ar: 'الفروع' },
-    'foot.branch1':     { en: 'Ismailia · El-Arba\'een St', ar: 'الإسماعيلية · شارع الأربعين' },
+    'foot.branch1':     { en: 'Cairo, Egypt · Abbas El Akkad St', ar: 'القاهرة، مصر · شارع عباس العقاد' },
     'foot.branch2':     { en: 'Daily 11:00 AM to 2:00 AM', ar: 'يوميًا ١١:٠٠ ص — ٢:٠٠ ص' },
     'foot.branch3':     { en: 'Delivery 20 to 45 minutes', ar: 'توصيل ٢٠–٤٥ دقيقة' },
     'foot.disclaimer':  { en: 'Sufra is a demo for display only. The restaurant, the dishes, the prices, the customers and the phone numbers are fictional, and there is no real payment, no real order and no money collected. Accounts and orders are stored in your browser alone, and signing in is a demo rather than a security system. The dish photographs are illustrations.', ar: 'سُفرة نموذج تجريبي للعرض فقط. المطعم والأصناف والأسعار والعملاء وأرقام الهاتف كلها وهمية، ولا يوجد دفع حقيقي ولا طلبات فعلية ولا مبالغ بتتحصل. الحسابات والطلبات محفوظة في متصفحك وحده، والدخول هنا عرض وليس نظام حماية. الأصناف والصور توضيحية.' },
