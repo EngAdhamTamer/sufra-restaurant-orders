@@ -1,0 +1,420 @@
+/* سُفرة · i18n — English first, Arabic second. One dictionary, one switch.
+   Every visible string lives here. Numbers, money, clock and dates are formatted
+   per language, and the document direction follows the language. */
+
+var SUFRA = window.SUFRA = window.SUFRA || {};
+
+SUFRA.i18n = (function () {
+  const DICT = {
+    /* ---------- chrome ---------- */
+    'brand.sub':        { en: 'Kitchen & orders · Ismailia', ar: 'مطبخ وطلبات · الإسماعيلية' },
+    'demo.badge':       { en: 'Demo', ar: 'نموذج تجريبي' },
+    'demo.screens':     { en: 'Screens', ar: 'شاشات النظام' },
+    'nav.menu':         { en: 'Menu', ar: 'المنيو' },
+    'nav.track':        { en: 'Track order', ar: 'تتبع طلبك' },
+    'nav.account':      { en: 'Account', ar: 'حسابي' },
+    'nav.login':        { en: 'Sign in', ar: 'دخول' },
+    'nav.book':         { en: 'Book a table', ar: 'احجز ترابيزة' },
+    'nav.store':        { en: 'Store', ar: 'المتجر' },
+    'nav.kitchen':      { en: 'Kitchen', ar: 'المطبخ' },
+    'nav.courier':      { en: 'Courier', ar: 'الدليفري' },
+    'nav.admin':        { en: 'Admin', ar: 'الإدارة' },
+    'nav.cart':         { en: 'Cart', ar: 'السلة' },
+    'open.pill':        { en: 'Open', ar: 'مفتوح' },
+    'lang.switch':      { en: 'العربية', ar: 'English' },
+    'brand.hours.short':{ en: '11:00 – 02:00', ar: '١١:٠٠ — ٠٢:٠٠' },
+
+    /* ---------- storefront ---------- */
+    'hero.badge':       { en: 'The kitchen is taking orders now · {hours}', ar: 'المطبخ بيستقبل طلبات الآن · {hours}' },
+    'hero.h1a':         { en: 'Grilled over charcoal,', ar: 'مشوي على الفحم،' },
+    'hero.h1b':         { en: 'with a time you can trust', ar: 'ووقت تقدر تثق فيه' },
+    'hero.lede':        { en: 'Sufra works out the delivery time from the real kitchen queue: every dish has a prep time, every order holds its place on a station. What we quote is what we can keep.', ar: 'سُفرة بتحسب وقت التوصيل من زحمة المطبخ الحقيقية: كل صنف له وقت تحضير، وكل طلب واخد دوره في الطابور. اللي بنقوله هو اللي بنقدر نعمله.' },
+    'hero.cta.menu':    { en: 'Order from the menu', ar: 'اطلب من المنيو' },
+    'hero.cta.book':    { en: 'Book a table', ar: 'احجز ترابيزة' },
+    'hero.stat1':       { en: 'delivery if you order now', ar: 'توصيل متوقع لو طلبت الآن' },
+    'hero.stat2':       { en: 'kitchen stations on the line', ar: 'محطات تحضير على الخط' },
+    'hero.stat3':       { en: 'daily · Ismailia', ar: 'يوميًا · الإسماعيلية' },
+
+    'kcard.live':       { en: 'Kitchen now', ar: 'المطبخ الآن' },
+    'kcard.eta':        { en: 'A new order reaches you in', ar: 'طلب جديد يوصلك في' },
+    'kcard.queue':      { en: '{n} orders in the queue · {m} minutes of work', ar: '{n} طلب في الطابور · {m} دقيقة شغل' },
+    'kcard.load':       { en: 'Load {p}%', ar: 'الحمل {p}٪' },
+    'kcard.note.ok':    { en: 'The time is computed from the live queue: {s} kitchen stations, and a prep time for every dish. The longer the queue, the later the quote.', ar: 'الوقت محسوب من الطابور الفعلي: {s} محطات تحضير، ووقت تحضير لكل صنف. كل ما الطابور يطول، الوقت المعلن يزيد.' },
+    'kcard.note.busy':  { en: 'The kitchen is past what it can keep right now, so we are not promising a time we cannot hit. Schedule your order into the next slot that works and we will hold it.', ar: 'المطبخ مشغول فوق طاقته دلوقتي، فمش بنوعد بوقت مش هنقدر نحققه. أجدول طلبك لأقرب ميعاد مناسب وهنلتزم بيه.' },
+
+    'chef.eyebrow':     { en: "Chef's pick", ar: 'اختيار الشيف' },
+    'chef.title':       { en: "What the chef recommends today", ar: 'اللي الشيف بيوصي بيه النهاردة' },
+    'chef.tag':         { en: "Chef's pick", ar: 'اختيار الشيف' },
+    'chef.add':         { en: 'Add to order', ar: 'أضف للطلب' },
+    'menu.prep':        { en: '≈ {n} min prep', ar: '≈ {n} دقيقة' },
+    'menu.soldout':     { en: 'Sold out', ar: 'خلصت' },
+    'menu.all':         { en: 'All', ar: 'الكل' },
+    'menu.grills':      { en: 'Grills', ar: 'مشويات' },
+    'menu.sandwiches':  { en: 'Sandwiches', ar: 'ساندوتشات' },
+    'menu.sides':       { en: 'Sides', ar: 'مقبلات' },
+    'menu.drinks':      { en: 'Drinks', ar: 'مشروبات' },
+    'menu.desserts':    { en: 'Desserts', ar: 'حلويات' },
+
+    'how.title':        { en: 'How an order moves through Sufra', ar: 'إزاي الطلب بيمشي في سُفرة' },
+    'how.sub':          { en: 'From your screen to the kitchen screen to the courier, all in the same second.', ar: 'من الشاشة بتاعتك لشاشة المطبخ للدليفري، كله في نفس اللحظة.' },
+    'how.kitchen':      { en: 'See the kitchen screen', ar: 'شوف شاشة المطبخ' },
+    'how.s1.t':         { en: 'You order and see your time', ar: 'بتطلب وبتشوف وقتك' },
+    'how.s1.d':         { en: 'The quoted time comes from the kitchen queue at that moment, not from a fixed number.', ar: 'الوقت المعلن محسوب من طابور المطبخ لحظة الطلب، مش رقم ثابت.' },
+    'how.s2.t':         { en: 'The kitchen gets it the same second', ar: 'المطبخ بيستلم في نفس الثانية' },
+    'how.s2.d':         { en: 'The ticket lands on the kitchen screen with a countdown against its prep time.', ar: 'التيكيت بيظهر على شاشة المطبخ بعدّاد تحضير لكل طلب.' },
+    'how.s3.t':         { en: 'The courier moves and the time updates', ar: 'الدليفري بيمشي والوقت بيتحدّث' },
+    'how.s3.d':         { en: 'You follow the order by its code until it reaches the door.', ar: 'بتتابع طلبك بكود الطلب لحد ما يوصل.' },
+
+    'book.teaser.eyebrow': { en: 'Table booking', ar: 'حجز ترابيزة' },
+    'book.teaser.title':   { en: 'Rather eat here?', ar: 'مش عايز تستنى في البيت؟' },
+    'book.teaser.body':    { en: 'Book your table for a time that is actually free. {n} tables in the room.', ar: 'احجز ترابيزتك على الميعاد، وشوف المتاح فعليًا في كل نص ساعة. {n} ترابيزة في الفرع.' },
+
+    /* ---------- item sheet / cart ---------- */
+    'item.note':        { en: 'Notes for this dish (optional)', ar: 'ملاحظات على الصنف (اختياري)' },
+    'item.note.ph':     { en: 'e.g. no onion, extra chilli', ar: 'مثال: بدون بصل، شطة زيادة' },
+    'item.qty':         { en: 'Quantity', ar: 'الكمية' },
+    'item.add':         { en: 'Add to order · {p}', ar: 'أضف للطلب · {p}' },
+    'cart.title':       { en: 'Your order', ar: 'طلبك' },
+    'cart.empty.t':     { en: 'Your cart is empty', ar: 'السلة فاضية' },
+    'cart.empty.d':     { en: 'Pick something from the menu to start.', ar: 'اختار حاجة من المنيو وابدأ طلبك.' },
+    'cart.empty.cta':   { en: 'Choose from the menu', ar: 'اختار من المنيو' },
+    'cart.how':         { en: 'How do you want it?', ar: 'الطلب إيه؟' },
+    'cart.delivery':    { en: 'Delivery', ar: 'توصيل' },
+    'cart.pickup':      { en: 'Pick up from the branch', ar: 'استلام من الفرع' },
+    'cart.eta':         { en: 'Estimated arrival', ar: 'الوقت المتوقع' },
+    'cart.slot':        { en: 'Scheduled for', ar: 'الموعد المحجوز' },
+    'cart.eta.now.dlv': { en: 'Arrives in {m} minutes · {c} min cooking + {t} min on the road', ar: 'يوصلك بعد {m} دقيقة · تحضير {c} دقيقة + {t} دقيقة طريق' },
+    'cart.eta.now.pick':{ en: 'Ready for pickup in {m} minutes · {c} min cooking + your place in the queue', ar: 'جاهز للاستلام بعد {m} دقيقة · تحضير {c} دقيقة + دورك في الطابور' },
+    'cart.eta.slot':    { en: 'Starts cooking {s} · {mode} {e} ({m} minutes from now)', ar: 'يبدأ التحضير {s} · {mode} {e} ({m} دقيقة من الآن)' },
+    'cart.overload':    { en: 'The kitchen is past capacity right now: the quote is {m} minutes and the most we promise is {cap}. Schedule your order into a slot below and we will hold it.', ar: 'المطبخ مشغول فوق طاقته دلوقتي (الوقت المعلن {m} دقيقة، وأقصى وعد بنقدر نحققه {cap} دقيقة). جدول طلبك للميعاد اللي تحت وهنلتزم بيه.' },
+    'cart.now':         { en: 'Order now', ar: 'أطلب دلوقتي' },
+    'cart.later':       { en: 'Schedule for later', ar: 'أجدول لوقت لاحق' },
+    'cart.slot.pickup': { en: 'pickup', ar: 'استلام' },
+    'cart.slot.dlv':    { en: 'delivery', ar: 'توصيل' },
+    'cart.no.slots':    { en: 'No suitable slots in the next two hours. Try later or message us on WhatsApp.', ar: 'مفيش مواعيد مناسبة في الساعتين الجايين، جرّب بعدين أو كلمنا على واتساب.' },
+    'cart.area':        { en: 'Area', ar: 'المنطقة' },
+    'cart.street':      { en: 'Street and building', ar: 'الشارع والعمارة' },
+    'cart.street.ph':   { en: 'El-Thalathini St, building 14', ar: 'شارع الثلاثيني، عمارة ١٤' },
+    'cart.unit':        { en: 'Building / floor', ar: 'رقم العمارة / الدور' },
+    'cart.unit.ph':     { en: '4 · floor 2', ar: '٤ · الدور ٢' },
+    'cart.pickup.note': { en: 'Pickup: Ismailia branch, El-Arba\'een St. We prepare it and you collect it from the counter.', ar: 'استلام: فرع الإسماعيلية · شارع الأربعين · هنجهز طلبك وتجي تاخده من الكاشير.' },
+    'cart.name':        { en: 'Name', ar: 'الاسم' },
+    'cart.name.ph':     { en: 'Your name', ar: 'اسمك' },
+    'cart.phone':       { en: 'Mobile', ar: 'الموبايل' },
+    'cart.addrnote':    { en: 'Notes for the courier (optional)', ar: 'ملاحظات للدليفري (اختياري)' },
+    'cart.addrnote.ph': { en: 'The bell is broken, call me at the gate', ar: 'الجرس مش شغال، كلمني عند البوابة' },
+    'cart.pay':         { en: 'Payment', ar: 'طريقة الدفع' },
+    'cart.cash':        { en: 'Cash on delivery', ar: 'كاش عند الاستلام' },
+    'cart.wallet':      { en: 'Mobile wallet', ar: 'محفظة إلكترونية' },
+    'cart.pay.demo':    { en: 'Demo only: no real payment and no money changes hands.', ar: 'نموذج تجريبي: مفيش دفع حقيقي ولا مبالغ بتتحصل.' },
+    'cart.subtotal':    { en: 'Subtotal', ar: 'المجموع الفرعي' },
+    'cart.fee':         { en: 'Delivery', ar: 'التوصيل' },
+    'cart.fee.free':    { en: 'Free (pickup)', ar: 'مجانًا (استلام)' },
+    'cart.total':       { en: 'Total', ar: 'الإجمالي' },
+    'cart.confirm':     { en: 'Confirm order · {p}', ar: 'تأكيد الطلب · {p}' },
+    'cart.foot.now':    { en: 'We start right away · arrival {t}', ar: 'هنبدأ فورًا · وقت الوصول {t}' },
+    'cart.foot.slot':   { en: 'We start cooking {t}', ar: 'هنبدأ التحضير {t}' },
+    'err.name':         { en: 'Please write your name first', ar: 'اكتب اسمك الأول' },
+    'err.phone':        { en: 'A mobile number is 11 digits and starts with 01', ar: 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 01' },
+    'err.street':       { en: 'Add the street and building for delivery', ar: 'اكتب الشارع والعمارة للتوصيل' },
+    'err.busy':         { en: 'The kitchen is past capacity. Schedule the order into the next slot.', ar: 'المطبخ مشغول فوق طاقته، جدول الطلب لأقرب ميعاد' },
+    'err.slot':         { en: 'Pick a slot for the order', ar: 'اختار ميعاد للطلب' },
+    'order.placed':     { en: 'Order received · {code}', ar: 'تم استلام طلبك · {code}' },
+
+    /* ---------- tracking ---------- */
+    'track.eyebrow':    { en: 'Track order', ar: 'تتبع الطلب' },
+    'track.h1':         { en: 'Where is my order?', ar: 'فين طلبي؟' },
+    'track.sub':        { en: 'Enter the code you got after ordering (for example SFR-1048) and follow it through the kitchen and the courier.', ar: 'اكتب كود الطلب اللي وصلك بعد التأكيد (مثال: SFR-1048) وشوف مكانه في المطبخ أو مع الدليفري.' },
+    'track.go':         { en: 'Track', ar: 'تتبع' },
+    'track.try':        { en: 'Try one:', ar: 'للتجربة السريعة:' },
+    'track.notfound.t': { en: 'No order with that code', ar: 'مفيش طلب بالكود ده' },
+    'track.notfound.d': { en: 'Check the code or call the branch on {p}.', ar: 'راجع الكود أو اتصل بالفرع على {p}.' },
+    'track.other':      { en: 'Try another code', ar: 'جرّب كود تاني' },
+    'track.code':       { en: 'Order code', ar: 'كود الطلب' },
+    'track.delivery':   { en: 'Delivery', ar: 'توصيل' },
+    'track.pickup':     { en: 'Pickup from the branch', ar: 'استلام من الفرع' },
+    'track.delivered':  { en: 'Delivered. Thank you for ordering from Sufra.', ar: 'تم التسليم · شكرًا لطلبك من سُفرة' },
+    'track.withcourier':{ en: 'With the courier, arriving in {m} minutes', ar: 'الطلب مع الدليفري، يوصلك خلال {m} دقيقة' },
+    'track.ready':      { en: 'Ready and waiting for the courier · {m} minutes left of the promise', ar: 'جاهز ومستني الدليفري · {m} دقيقة متبقية من الوعد' },
+    'track.eta':        { en: 'Promised arrival {t} · {m} minutes to go', ar: 'الوقت الموعود للوصول {t} · باقي {m} دقيقة' },
+    'track.step1':      { en: 'Order received', ar: 'تم استلام الطلب' },
+    'track.step1.d':    { en: 'Reached the kitchen', ar: 'وصل للمطبخ' },
+    'track.step1.s':    { en: 'Scheduled for {t}', ar: 'مجدول لـ {t}' },
+    'track.step2':      { en: 'The kitchen started', ar: 'المطبخ بدأ التحضير' },
+    'track.step2.d':    { en: 'A cook is on it', ar: 'الشيف شغال على الطلب' },
+    'track.step3':      { en: 'Order ready', ar: 'الطلب جاهز' },
+    'track.step3.d':    { en: 'Waiting for the courier', ar: 'مستني الدليفري' },
+    'track.step4':      { en: 'With the courier', ar: 'مع الدليفري' },
+    'track.step4.d':    { en: 'On the way to you', ar: 'الدليفري في الطريق' },
+    'track.step5':      { en: 'Delivered', ar: 'تم التسليم' },
+    'track.step5p':     { en: 'Collected', ar: 'تم الاستلام' },
+    'track.step5.d':    { en: 'Enjoy it', ar: 'بالهنا والشفا' },
+    'track.details':    { en: 'Order details', ar: 'تفاصيل الطلب' },
+    'track.name':       { en: 'Name', ar: 'الاسم' },
+    'track.phone':      { en: 'Mobile', ar: 'الموبايل' },
+    'track.address':    { en: 'Address', ar: 'العنوان' },
+    'track.notes':      { en: 'Notes', ar: 'ملاحظات' },
+    'track.pay':        { en: 'Payment', ar: 'الدفع' },
+    'track.pay.wallet': { en: 'Mobile wallet (demo)', ar: 'محفظة إلكترونية (تجريبي)' },
+    'track.pay.cash':   { en: 'Cash on delivery', ar: 'كاش عند الاستلام' },
+    'track.again':      { en: 'Order again', ar: 'أطلب تاني' },
+    'track.wa':         { en: 'Message the branch on WhatsApp', ar: 'كلم الفرع على واتساب' },
+
+    /* ---------- booking ---------- */
+    'book.eyebrow':     { en: 'Table booking', ar: 'حجز ترابيزة' },
+    'book.h1':          { en: 'Book your table', ar: 'احجز ترابيزتك' },
+    'book.sub':         { en: '{n} tables in the room, and every half hour takes {p} bookings. Availability is counted from the bookings that exist.', ar: '{n} ترابيزة في الفرع، وكل نص ساعة بتاخد {p} حجوزات. المتاح بيتحسب من الحجوزات الفعلية.' },
+    'book.day':         { en: 'Day', ar: 'اليوم' },
+    'book.today':       { en: 'Today', ar: 'النهاردة' },
+    'book.tomorrow':    { en: 'Tomorrow', ar: 'بكرة' },
+    'book.dayafter':    { en: 'In two days', ar: 'بعد بكرة' },
+    'book.party':       { en: 'Guests', ar: 'عدد الأفراد' },
+    'book.time':        { en: 'Available time', ar: 'الميعاد المتاح' },
+    'book.free':        { en: '{n} free', ar: 'متاح {n}' },
+    'book.full':        { en: 'Full', ar: 'مكتمل' },
+    'book.none':        { en: 'No slots left on this day.', ar: 'مفيش مواعيد متاحة في اليوم ده.' },
+    'book.name':        { en: 'Name', ar: 'الاسم' },
+    'book.phone':       { en: 'Mobile', ar: 'الموبايل' },
+    'book.note':        { en: 'Anything special (optional)', ar: 'طلبات خاصة (اختياري)' },
+    'book.note.ph':     { en: 'A table by the window, a birthday...', ar: 'طربيزة جنب الشباك، عيد ميلاد...' },
+    'book.confirm':     { en: 'Confirm booking', ar: 'تأكيد الحجز' },
+    'book.demo':        { en: 'Demo: the booking is stored in your browser and shows up in the restaurant dashboard.', ar: 'نموذج تجريبي: الحجز محفوظ في متصفحك وبيظهر في لوحة إدارة المطعم.' },
+    'book.today.list':  { en: "Today's bookings", ar: 'حجوزات اليوم' },
+    'book.seated':      { en: 'Seated', ar: 'على الترابيزة' },
+    'book.booked':      { en: 'Booked', ar: 'محجوز' },
+    'book.done':        { en: '{name}, your table is booked', ar: '{name}، ترابيزتك محجوزة' },
+    'book.done.party':  { en: '{d} · {n} guests', ar: '{d} · {n} أفراد' },
+    'book.done.note':   { en: 'This code shows up in the restaurant dashboard. Demo only, nothing is really reserved.', ar: 'الكود ده بيظهر في لوحة إدارة المطعم. النموذج تجريبي والحجز مش مؤكد حقيقيًا.' },
+    'book.ok':          { en: 'Done', ar: 'تمام' },
+
+    /* ---------- login / account ---------- */
+    'login.h1':         { en: 'Customer sign in', ar: 'دخول العملاء' },
+    'login.sub':        { en: 'Sign in to see your orders and bookings, and reorder in one tap.', ar: 'سجّل دخولك عشان تشوف طلباتك وحجوزاتك، وتطلب تاني في ضغطة.' },
+    'login.phone':      { en: 'Mobile', ar: 'الموبايل' },
+    'login.pass':       { en: 'Password', ar: 'كلمة السر' },
+    'login.go':         { en: 'Sign in', ar: 'دخول' },
+    'login.demo':       { en: 'Demo accounts, tap to fill:', ar: 'حسابات تجريبية، اضغط تملأ البيانات:' },
+    'login.warn':       { en: 'Sign in here is a demo: passwords sit in your browser with no hashing, no server and no real permissions. Do not enter real data.', ar: 'الدخول هنا عرض تجريبي: كلمات السر مخزنة في متصفحك من غير أي تشفير، ومفيش سيرفر ولا صلاحيات حقيقية. متكتبش بيانات حقيقية.' },
+    'login.err':        { en: 'Wrong number or password. Try one of the demo accounts below.', ar: 'الرقم أو كلمة السر غلط. جرّب حساب من الحسابات التجريبية تحت.' },
+    'acct.welcome':     { en: 'Welcome, {name}', ar: 'أهلاً {name}' },
+    'acct.out':         { en: 'Sign out', ar: 'خروج' },
+    'acct.orders':      { en: 'Orders', ar: 'طلب' },
+    'acct.spend':       { en: 'Ordered', ar: 'إجمالي الطلبات' },
+    'acct.bookings':    { en: 'Table bookings', ar: 'حجز ترابيزة' },
+    'acct.yourbook':    { en: 'Your bookings', ar: 'حجوزاتك' },
+    'acct.yourorders':  { en: 'Your orders', ar: 'طلباتك' },
+    'acct.track':       { en: 'Track', ar: 'تتبع' },
+    'acct.reorder':     { en: 'Order again', ar: 'أطلب تاني' },
+    'acct.none.t':      { en: 'No orders yet', ar: 'مفيش طلبات لسه' },
+    'acct.none.d':      { en: 'Order your first thing from the menu and it will show up here.', ar: 'اطلب أول حاجة من المنيو وهتلاقيها هنا.' },
+    'acct.menu':        { en: 'Menu', ar: 'المنيو' },
+    'acct.needlogin.t': { en: 'Sign in first', ar: 'محتاج تسجل دخول' },
+    'acct.needlogin.d': { en: 'Sign in to see your past orders and your bookings.', ar: 'سجّل دخولك عشان تشوف طلباتك السابقة وحجوزاتك.' },
+    'acct.out.toast':   { en: 'Signed out', ar: 'خرجت من الحساب' },
+
+    /* ---------- kitchen ---------- */
+    'kds.title':        { en: 'Kitchen screen', ar: 'شاشة المطبخ' },
+    'kds.sub':          { en: 'Sufra · main branch', ar: 'سُفرة · الفرع الرئيسي' },
+    'kds.live':         { en: 'Live', ar: 'مباشر' },
+    'kds.queue':        { en: 'in the queue', ar: 'في الطابور' },
+    'kds.oldest':       { en: 'oldest order', ar: 'أقدم طلب' },
+    'kds.load':         { en: 'kitchen load', ar: 'حمل المطبخ' },
+    'kds.free':         { en: 'first free station', ar: 'أول محطة فاضية' },
+    'kds.sound.on':     { en: '🔔 Sound on', ar: '🔔 الصوت شغال' },
+    'kds.sound.off':    { en: '🔕 Sound alert', ar: '🔕 تنبيه صوتي' },
+    'kds.store':        { en: 'Store', ar: 'المتجر' },
+    'kds.new':          { en: 'New tickets', ar: 'طلبات جديدة' },
+    'kds.preparing':    { en: 'Cooking', ar: 'قيد التحضير' },
+    'kds.ready':        { en: 'Ready', ar: 'جاهز للتسليم' },
+    'kds.empty':        { en: 'Nothing here right now', ar: 'مفيش طلبات هنا دلوقتي' },
+    'kds.empty.ready':  { en: 'No orders waiting for the courier', ar: 'مفيش طلبات مستنية الدليفري' },
+    'kds.delivery':     { en: 'Delivery', ar: 'توصيل' },
+    'kds.pickup':       { en: 'Pickup', ar: 'استلام' },
+    'kds.scheduled':    { en: 'Scheduled {t}', ar: 'مجدول {t}' },
+    'kds.waiting':      { en: 'waiting {m} min', ar: 'منتظر {m} د' },
+    'kds.left':         { en: '{m} min left', ar: 'باقي {m} د' },
+    'kds.readybadge':   { en: 'Ready', ar: 'جاهز' },
+    'kds.start':        { en: 'Start cooking', ar: 'ابدأ التحضير' },
+    'kds.done':         { en: 'Order ready', ar: 'الطلب جاهز' },
+    'kds.waiting.cr':   { en: 'Waiting for the courier', ar: 'مستني الدليفري' },
+    'kds.with':         { en: 'With {name}', ar: 'مع {name}' },
+    'kds.collect':      { en: 'Customer collects', ar: 'العميل هيجي يستلم' },
+    'kds.hand':         { en: 'Handed over', ar: 'تم التسليم' },
+    'kds.started':      { en: 'Cooking · {code}', ar: 'بدأ التحضير · {code}' },
+    'kds.readytoast':   { en: 'Order ready · {code}', ar: 'الطلب جاهز · {code}' },
+    'kds.handtoast':    { en: 'Handed over · {code}', ar: 'تم التسليم · {code}' },
+
+    /* ---------- courier ---------- */
+    'cr.title':         { en: '{name} · Sufra courier', ar: '{name} · دليفري سُفرة' },
+    'cr.sub':           { en: 'Ready orders from the kitchen, the addresses, and the cash to collect. All figures are demo.', ar: 'الطلبات الجاهزة في المطبخ، وعناوين التوصيل، والتحصيل. كل الأرقام تجريبية.' },
+    'cr.trips':         { en: "today's trips", ar: 'مشاوير النهاردة' },
+    'cr.fees':          { en: 'delivery fees', ar: 'أجرة التوصيل' },
+    'cr.cash':          { en: 'cash on you', ar: 'كاش معاك' },
+    'cr.ready':         { en: 'Ready for pickup', ar: 'جاهز للاستلام' },
+    'cr.mine':          { en: 'With you now', ar: 'معاك الآن' },
+    'cr.done':          { en: 'Done today', ar: 'خلصت النهاردة' },
+    'cr.none.ready':    { en: 'No orders ready right now. The kitchen is working on {n}.', ar: 'مفيش طلبات جاهزة دلوقتي. المطبخ بيشتغل على {n} طلب.' },
+    'cr.none.mine':     { en: 'No trip running.', ar: 'مفيش مشوار شغال.' },
+    'cr.none.done':     { en: 'No trips yet.', ar: 'لسه مفيش مشاوير.' },
+    'cr.readyfor':      { en: 'ready for {m} min', ar: 'جاهز من {m} دقيقة' },
+    'cr.distance':      { en: 'Distance {m} min', ar: 'المسافة {m} دقيقة' },
+    'cr.collect':       { en: 'Collect {p}', ar: 'تحصيل {p}' },
+    'cr.paid':          { en: 'Paid', ar: 'مدفوع' },
+    'cr.picked':        { en: 'Picked up', ar: 'استلمت الطلب' },
+    'cr.delivered':     { en: 'Delivered', ar: 'تم التسليم' },
+    'cr.delivered.cash':{ en: 'Delivered · collected {p}', ar: 'تم التسليم · حصّلت {p}' },
+    'cr.call':          { en: 'Call the customer', ar: 'اتصل بالعميل' },
+    'cr.ontheway':      { en: 'Picked up {code} · on the way', ar: 'استلمت {code} · في الطريق' },
+    'cr.zone':          { en: 'Area', ar: 'المنطقة' },
+    'cr.cashcol':       { en: 'Collected', ar: 'التحصيل' },
+    'cr.time':          { en: 'Time', ar: 'الوقت' },
+    'cr.order':         { en: 'Order', ar: 'الطلب' },
+
+    /* ---------- admin ---------- */
+    'adm.h1':           { en: 'Sufra dashboard', ar: 'لوحة إدارة سُفرة' },
+    'adm.open':         { en: 'Branch open', ar: 'الفرع مفتوح' },
+    'adm.reset':        { en: 'Reset the demo', ar: 'إعادة ضبط النموذج' },
+    'adm.out':          { en: 'Sign out', ar: 'خروج' },
+    'adm.sub':          { en: 'Every figure here is computed from the orders and bookings in the demo, with nothing mocked in the tables.', ar: 'كل رقم هنا محسوب من الطلبات والحجوزات الفعلية في النموذج، ومفيش بيانات وهمية في الجداول.' },
+    'adm.revenue':      { en: "Today's revenue", ar: 'إيراد اليوم' },
+    'adm.live':         { en: 'Orders running now', ar: 'طلبات شغالة الآن' },
+    'adm.prep':         { en: 'Average prep', ar: 'متوسط التحضير' },
+    'adm.ontime':       { en: 'Promise kept', ar: 'الالتزام بالوعد' },
+    'adm.orders.n':     { en: '{n} orders', ar: '{n} طلب' },
+    'adm.in.system':    { en: '{n} in the system', ar: '{n} في النظام' },
+    'adm.target':       { en: 'target {n} min delivery', ar: 'هدف {n} د للتوصيل' },
+    'adm.ontime.sub':   { en: '{a} of {b} on time', ar: '{a} من {b} في وقتهم' },
+    'adm.load.title':   { en: 'Kitchen load now', ar: 'حمل المطبخ الآن' },
+    'adm.load.body':    { en: '{q} orders in the queue · {m} minutes of work · first free station in {f} minutes · {s} kitchen stations on the line. Past {w}% the site stops promising times it cannot keep and offers the next slot instead.', ar: '{q} طلب في الطابور · {m} دقيقة شغل · أول محطة فاضية بعد {f} دقيقة · {s} محطات تحضير على الخط. لما الحمل يعدي {w}٪ الموقع بيوقف يوعد بوقت مش هيقدر يحققه ويقترح ميعاد تالي.' },
+    'adm.station':      { en: 'Station {n} · free in {m} min', ar: 'محطة {n} · فاضية بعد {m} د' },
+    'adm.stations':     { en: 'Kitchen stations', ar: 'محطات التحضير' },
+    'adm.stations.note':{ en: 'How many stations are cooking in parallel. The delivery estimate is computed from this number, so changing it changes every quote on the storefront immediately.', ar: 'عدد المحطات اللي بتطبخ في نفس الوقت. وقت التوصيل المعلن محسوب من الرقم ده، فلما يتغير بيتغير كل وعد في المتجر في نفس اللحظة.' },
+    'adm.hours':        { en: 'Orders per hour', ar: 'الطلبات في الساعة' },
+    'adm.liveorders':   { en: 'Orders running', ar: 'الطلبات الشغالة' },
+    'adm.order':        { en: 'Order', ar: 'الطلب' },
+    'adm.customer':     { en: 'Customer', ar: 'العميل' },
+    'adm.type':         { en: 'Type', ar: 'النوع' },
+    'adm.total':        { en: 'Total', ar: 'الإجمالي' },
+    'adm.promise':      { en: 'Promise', ar: 'الوعد' },
+    'adm.status':       { en: 'Status', ar: 'الحالة' },
+    'adm.none.live':    { en: 'No orders running right now.', ar: 'مفيش طلبات شغالة دلوقتي.' },
+    'adm.top':          { en: 'Most ordered dishes', ar: 'الأصناف الأكثر طلبًا' },
+    'adm.nodata':       { en: 'No data yet.', ar: 'مفيش بيانات.' },
+    'adm.avgs':         { en: "Today's averages", ar: 'متوسطات اليوم' },
+    'adm.avg.prep':     { en: 'Prep', ar: 'تحضير' },
+    'adm.avg.dlv':      { en: 'Delivery', ar: 'توصيل' },
+    'adm.avg.order':    { en: 'Average order', ar: 'متوسط الطلب' },
+    'adm.bookings':     { en: 'Bookings', ar: 'حجوزات' },
+    'adm.tables':       { en: 'Table bookings', ar: 'حجوزات الترابيزة' },
+    'adm.code':         { en: 'Code', ar: 'الكود' },
+    'adm.time':         { en: 'Time', ar: 'الميعاد' },
+    'adm.name':         { en: 'Name', ar: 'الاسم' },
+    'adm.party':        { en: 'Guests', ar: 'أفراد' },
+    'adm.note':         { en: 'Note', ar: 'ملاحظة' },
+    'adm.seat':         { en: 'Mark seated', ar: 'تسجيل الحضور' },
+    'adm.none.book':    { en: 'No bookings.', ar: 'مفيش حجوزات.' },
+    'adm.menu':         { en: 'Menu and availability', ar: 'المنيو والتوفر' },
+    'adm.menu.note':    { en: 'If a dish runs out, switch it off here and it leaves the storefront immediately.', ar: 'لو صنف خلص، اقفله من هنا وهيختفي من الطلبات في المتجر في نفس اللحظة.' },
+    'adm.avail':        { en: 'Available', ar: 'متاح' },
+    'adm.out2':         { en: 'Sold out', ar: 'خلص' },
+    'adm.login.h1':     { en: 'Restaurant dashboard', ar: 'لوحة إدارة المطعم' },
+    'adm.login.sub':    { en: 'Admin sign in is separate from customer accounts. Every figure comes from the real orders in the demo.', ar: 'دخول الإدارة منفصل عن حساب العملاء. البيانات والأرقام كلها من الطلبات الحقيقية في النموذج.' },
+    'adm.login.user':   { en: 'Username', ar: 'اسم المستخدم' },
+    'adm.login.pass':   { en: 'Password', ar: 'كلمة السر' },
+    'adm.login.go':     { en: 'Sign in', ar: 'دخول الإدارة' },
+    'adm.login.err':    { en: 'Wrong credentials. Try admin / sufra2026.', ar: 'بيانات الدخول غلط. جرّب admin / sufra2026.' },
+    'adm.login.welcome':{ en: 'Welcome to the dashboard', ar: 'أهلاً بك في لوحة الإدارة' },
+    'adm.reset.toast':  { en: 'Demo reset to its first data', ar: 'تمت إعادة النموذج لبياناته الأولى' },
+    'adm.out.toast':    { en: 'Sold out in the store', ar: 'الصنف اتقفل في المتجر' },
+    'adm.in.toast':     { en: 'Back on the menu', ar: 'الصنف رجع متاح' },
+
+    /* ---------- footer ---------- */
+    'foot.lede':        { en: 'A complete restaurant ordering system: a storefront, a live kitchen screen, a courier app and an owner dashboard. A demo built to be watched.', ar: 'نظام طلبات مطعم كامل: متجر للعميل، شاشة مطبخ لحظية، دليفري، ولوحة إدارة. نموذج تجريبي مبني بالكامل للعرض.' },
+    'foot.wa':          { en: 'Order on WhatsApp', ar: 'اطلب على واتساب' },
+    'foot.fake':        { en: 'The number is fictional.', ar: 'الرقم وهمي للعرض.' },
+    'foot.customer':    { en: 'For customers', ar: 'للعميل' },
+    'foot.restaurant':  { en: 'For the restaurant', ar: 'للمطعم' },
+    'foot.branches':    { en: 'Branches', ar: 'الفروع' },
+    'foot.branch1':     { en: 'Ismailia · El-Arba\'een St', ar: 'الإسماعيلية · شارع الأربعين' },
+    'foot.branch2':     { en: 'Daily 11:00 AM to 2:00 AM', ar: 'يوميًا ١١:٠٠ ص — ٢:٠٠ ص' },
+    'foot.branch3':     { en: 'Delivery 20 to 45 minutes', ar: 'توصيل ٢٠–٤٥ دقيقة' },
+    'foot.disclaimer':  { en: 'Sufra is a demo for display only. The restaurant, the dishes, the prices, the customers and the phone numbers are fictional, and there is no real payment, no real order and no money collected. Accounts and orders are stored in your browser alone, and signing in is a demo rather than a security system. The dish photographs are illustrations.', ar: 'سُفرة نموذج تجريبي للعرض فقط. المطعم والأصناف والأسعار والعملاء وأرقام الهاتف كلها وهمية، ولا يوجد دفع حقيقي ولا طلبات فعلية ولا مبالغ بتتحصل. الحسابات والطلبات محفوظة في متصفحك وحده، والدخول هنا عرض وليس نظام حماية. الأصناف والصور توضيحية.' },
+    'foot.copy':        { en: 'Sufra · demo · 2026', ar: 'سُفرة · نموذج تجريبي · ٢٠٢٦' },
+
+    /* ---------- misc ---------- */
+    'toast.added':      { en: '{name} added', ar: '{name} اتضاف' },
+    'toast.added.short':{ en: 'Added to your order', ar: 'اتضاف للطلب' },
+    'toast.picked':     { en: 'Picked up {code} · on the way', ar: 'استلمت {code} · في الطريق' },
+    'toast.delivered':  { en: 'Delivered · {code}', ar: 'تم التسليم · {code}' },
+    'toast.booked':     { en: 'Pick a time', ar: 'اختار ميعاد' },
+    'toast.name':       { en: 'Write your name', ar: 'اكتب اسمك' },
+    'toast.slot.full':  { en: 'That time is full, pick another', ar: 'الميعاد ده اكتمل، اختار ميعاد تاني' },
+    'toast.booked.ok':  { en: 'Table booked', ar: 'تم الحجز' },
+    'toast.welcome':    { en: 'Welcome, {name}', ar: 'أهلاً {name}' },
+    'unit.min':         { en: 'min', ar: 'دقيقة' },
+    'unit.min.short':   { en: 'min', ar: 'د' },
+    'money.code':       { en: 'EGP', ar: 'ج' },
+
+    /* ---------- status + tags ---------- */
+    'status.new':       { en: 'New order', ar: 'طلب جديد' },
+    'status.preparing': { en: 'Cooking', ar: 'قيد التحضير' },
+    'status.ready':     { en: 'Ready', ar: 'جاهز للتسليم' },
+    'status.picked':    { en: 'On the way', ar: 'في الطريق' },
+    'status.delivered': { en: 'Delivered', ar: 'تم التسليم' },
+    'status.canceled':  { en: 'Canceled', ar: 'ملغي' },
+    'tag.popular':      { en: 'Most ordered', ar: 'الأكثر طلبًا' },
+    'tag.new':          { en: 'New', ar: 'جديد' },
+    'tag.favourite':    { en: 'Favourite', ar: 'مفضل' },
+
+    /* ---------- stations setting ---------- */
+    'adm.stations.dec': { en: 'Fewer stations', ar: 'محطات أقل' },
+    'adm.stations.inc': { en: 'More stations', ar: 'محطات أكثر' },
+    'adm.stations.val': { en: '{n} stations', ar: '{n} محطات' },
+    'adm.stations.saved': { en: 'Kitchen stations: {n}. Every quote just changed with it.', ar: 'محطات التحضير: {n}. كل وعد في المتجر اتغير معاها.' }
+  };
+
+  let lang = 'en';
+
+  function t(key, vars) {
+    const row = DICT[key];
+    let s = row ? (row[lang] != null ? row[lang] : row.en) : key;
+    if (vars) {
+      Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+    }
+    return s;
+  }
+
+  const locale = () => (lang === 'ar' ? 'ar-EG' : 'en-GB');
+
+  function num(n) {
+    return new Intl.NumberFormat(locale(), { maximumFractionDigits: 0 }).format(n);
+  }
+  function money(n) {
+    return lang === 'ar'
+      ? num(Math.round(n)) + ' ج'
+      : 'EGP ' + num(Math.round(n));
+  }
+  function clock(ts) {
+    return new Date(ts).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+  }
+  function dateTime(ts) {
+    const d = new Date(ts);
+    const date = d.toLocaleDateString(locale(), { day: 'numeric', month: 'long' });
+    return date + ' · ' + d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function apply(newLang) {
+    lang = newLang === 'ar' ? 'ar' : 'en';
+    const html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.setAttribute('data-lang', lang);
+    return lang;
+  }
+
+  return {
+    t, num, money, clock, dateTime, apply,
+    get lang() { return lang; },
+    dict: DICT
+  };
+})();

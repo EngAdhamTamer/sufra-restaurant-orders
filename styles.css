@@ -6,6 +6,7 @@
 @font-face{font-family:'Plex Arabic';src:url('./plex-600-arabic.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:'Plex Arabic';src:url('./plex-700-arabic.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
+@font-face{font-family:'Plex Latin';src:url('./plex-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 :root{
   --ink:#17110d;
   --ink-2:#3a2f26;
@@ -29,7 +30,7 @@
   --r-s:8px; --r-m:14px; --r-l:20px;
   --shadow-1:0 1px 2px rgba(23,17,13,.05),0 8px 24px -12px rgba(23,17,13,.18);
   --shadow-2:0 2px 6px rgba(23,17,13,.07),0 24px 60px -24px rgba(23,17,13,.35);
-  --ff:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ff:'Plex Latin','Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   --maxw:1120px;
 }
@@ -112,8 +113,8 @@ body.kds-mode .toast{top:auto;bottom:20px}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
 .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
 .hero-stats div{display:flex;flex-direction:column;gap:2px}
-.hero-stats b{font-size:19px;letter-spacing:-.4px}
-.hero-stats span{font-size:11.5px;color:#bda893}
+.hero-stats b{font-size:18px;letter-spacing:-.4px;white-space:nowrap}
+.hero-stats span{font-size:11px;color:#bda893;line-height:1.35}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14.5px;transition:transform .12s ease,background .15s ease,box-shadow .15s}
@@ -564,3 +565,17 @@ body.kds-mode .tabbar{display:none}
   .bookcard .btn{align-self:center}
   .avail-grid{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- language switch ---------- */
+.lang-btn{border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.lang-btn:hover{background:var(--paper-2);color:var(--ink)}
+html[lang="en"] .brand-name{letter-spacing:-.4px}
+html[dir="ltr"] .kds-top,html[dir="ltr"] .adm-head{gap:12px}
+html[dir="ltr"] .hero h1{max-width:18em}
+html[dir="ltr"] .item-name,html[dir="ltr"] .chefcard h3{letter-spacing:-.2px}
+
+/* ---------- admin: stations ---------- */
+.station-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.station-ctl b{font-family:var(--mono);font-size:22px;min-width:34px;text-align:center}
+.station-ctl .btn{width:40px;height:40px;padding:0;font-size:20px;line-height:1;display:grid;place-items:center}
+.station-ctl .hint{font-size:11px;color:var(--muted)}

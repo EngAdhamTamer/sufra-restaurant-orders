@@ -1,8 +1,8 @@
-/* سُفرة · app — state, storage, router, shared UI.
+/* سُفرة · app — state, storage, router, shared UI, language.
    Plain JS, no build step, no dependencies. */
 
 var S = (function () {
-  const KEY = 'sufra.demo.v2';
+  const KEY = 'sufra.demo.v3';
   const views = {};
   let state = null;
   let tickers = [];
@@ -14,7 +14,7 @@ var S = (function () {
       const raw = localStorage.getItem(KEY);
       if (!raw) return SUFRA.seed();
       const parsed = JSON.parse(raw);
-      if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.orders)) return SUFRA.seed();
+      if (!parsed || parsed.version !== 2 || !Array.isArray(parsed.orders)) return SUFRA.seed();
       return parsed;
     } catch (e) {
       return SUFRA.seed();
@@ -25,9 +25,31 @@ var S = (function () {
   }
   function reset() {
     state = SUFRA.seed();
+    SUFRA.i18n.apply(state.lang);
     save();
     render();
-    toast('تمت إعادة النموذج لبياناته الأولى');
+    toast(t('adm.reset.toast'));
+  }
+
+  /* ---------------- language ---------------- */
+  function t(key, vars) { return SUFRA.i18n.t(key, vars); }
+  function L(v) { return L2(v); }
+  function L2(v) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v[SUFRA.i18n.lang] || v.en || v.ar || '';
+    return v == null ? '' : v;
+  }
+  function setLang(lang) {
+    state.lang = lang === 'ar' ? 'ar' : 'en';
+    SUFRA.i18n.apply(state.lang);
+    save();
+    applyStatic();
+    render();
+  }
+  /* fills every element carrying data-i18n / data-i18n-ph */
+  function applyStatic() {
+    els('[data-i18n]').forEach(n => { n.textContent = t(n.getAttribute('data-i18n')); });
+    els('[data-i18n-ph]').forEach(n => { n.setAttribute('placeholder', t(n.getAttribute('data-i18n-ph'))); });
+    els('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
   }
 
   /* ---------------- small helpers ---------------- */
@@ -40,11 +62,11 @@ var S = (function () {
 
   let toastT = null;
   function toast(msg) {
-    const t = el('#toast');
-    t.textContent = msg;
-    t.classList.add('on');
+    const node = el('#toast');
+    node.textContent = msg;
+    node.classList.add('on');
     clearTimeout(toastT);
-    toastT = setTimeout(() => t.classList.remove('on'), 2600);
+    toastT = setTimeout(() => node.classList.remove('on'), 2600);
   }
 
   /* ---------------- sheet ---------------- */
@@ -76,7 +98,7 @@ var S = (function () {
       if (!it) return;
       const line = state.cart.find(i => i.id === id);
       if (line) { line.qty += (qty || 1); if (note) line.note = note; }
-      else state.cart.push({ id, name: it.name, price: it.price, prep: it.prep, qty: qty || 1, note: note || '' });
+      else state.cart.push({ id, price: it.price, prep: it.prep, qty: qty || 1, note: note || '' });
       save(); paintChrome();
     },
     setQty(id, q) {
@@ -89,28 +111,34 @@ var S = (function () {
     clear() { state.cart = []; save(); paintChrome(); }
   };
 
-  /* ---------------- chrome (badge, nav) ---------------- */
+  /* ---------------- chrome (badge, nav, language) ---------------- */
   function paintChrome() {
     const n = cart.count();
     const badge = el('#cartN');
-    if (badge) { badge.textContent = SUFRA.num(n); badge.style.display = n ? 'grid' : 'none'; }
+    if (badge) { badge.textContent = SUFRA.i18n.num(n); badge.style.display = n ? 'grid' : 'none'; }
     const tb = el('#tabBadge');
-    if (tb) { tb.textContent = SUFRA.num(n); tb.hidden = !n; }
+    if (tb) { tb.textContent = SUFRA.i18n.num(n); tb.hidden = !n; }
+
+    const brand = el('.brand-name');
+    if (brand) brand.textContent = L(SUFRA.brand.name);
+    const footLogo = el('.foot-logo');
+    if (footLogo) footLogo.textContent = L(SUFRA.brand.name);
+
     const session = state && state.session ? state.customers.find(c => c.phone === state.session) : null;
     const login = el('.mainnav a[data-nav="login"]');
     if (login) {
       login.style.display = session ? 'none' : '';
-      login.textContent = 'دخول';
       login.href = '#/login';
     }
+    const langBtn = el('#langBtn');
+    if (langBtn) langBtn.textContent = t('lang.switch');
   }
 
   function paintNav(routeName) {
-    const map = { store: '#/', track: '#/track', account: '#/account', login: '#/login', book: '#/book' };
     els('.mainnav a').forEach(a => a.classList.toggle('on', a.getAttribute('data-nav') === routeName));
     els('.tabbar a, .tabbar button').forEach(a => {
-      const t = a.getAttribute('data-tab');
-      a.classList.toggle('on', t === routeName || (t === 'home' && routeName === 'store'));
+      const tb = a.getAttribute('data-tab');
+      a.classList.toggle('on', tb === routeName || (tb === 'home' && routeName === 'store'));
     });
     const role = routeName === 'kitchen' ? 'kitchen' : routeName === 'courier' ? 'courier'
       : routeName === 'admin' ? 'admin' : 'store';
@@ -138,7 +166,7 @@ var S = (function () {
     try {
       fn(view, r.arg);
     } catch (e) {
-      view.innerHTML = '<div class="wrap" style="padding:40px 16px"><h2>حصل خطأ في العرض</h2><p class="mono">' + esc(e.message) + '</p></div>';
+      view.innerHTML = '<div class="wrap" style="padding:40px 16px"><h2>Error</h2><p class="mono">' + esc(e.message) + '</p></div>';
       console.error(e);
     }
     paintChrome();
@@ -155,20 +183,24 @@ var S = (function () {
   /* ---------------- boot ---------------- */
   function boot() {
     state = load();
+    SUFRA.i18n.apply(state.lang || 'en');
     save();
     el('#sheetClose').addEventListener('click', closeSheet);
     el('#sheetScrim').addEventListener('click', closeSheet);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
     el('#cartBtn').addEventListener('click', () => views.openCart && views.openCart());
     el('#tabCart').addEventListener('click', () => views.openCart && views.openCart());
+    const langBtn = el('#langBtn');
+    if (langBtn) langBtn.addEventListener('click', () => setLang(SUFRA.i18n.lang === 'ar' ? 'en' : 'ar'));
     window.addEventListener('hashchange', render);
     window.addEventListener('storage', e => {
-      if (e.key === KEY) { state = load(); render(); }
+      if (e.key === KEY) { state = load(); SUFRA.i18n.apply(state.lang || 'en'); applyStatic(); render(); }
     });
     setInterval(() => {
       if (document.hidden) return;
       tickers.forEach(fn => { try { fn(); } catch (err) {} });
     }, 1000);
+    applyStatic();
     render();
   }
 
@@ -176,7 +208,11 @@ var S = (function () {
     get state() { return state; },
     set state(v) { state = v; },
     load, save, reset, esc, el, els, toast, openSheet, closeSheet, cart,
-    paintChrome, render, go, tick, views, tickers: () => tickers,
+    paintChrome, render, go, tick, views, setLang, applyStatic,
+    t, L, num: (n) => SUFRA.i18n.num(n), money: (n) => SUFRA.i18n.money(n),
+    clock: (ts) => SUFRA.i18n.clock(ts), dateTime: (ts) => SUFRA.i18n.dateTime(ts),
+    lang: () => SUFRA.i18n.lang,
+    tickers: () => tickers,
     boot
   };
 })();

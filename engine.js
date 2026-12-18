@@ -1,10 +1,11 @@
 /* سُفرة · engine — the honest-time model.
 
-   The kitchen is simulated as a fixed number of parallel lanes (cooks). Every
-   ticket carries work in minutes, derived from each dish's prep time. A new
-   order is dropped into the same queue as the orders already cooking, on the
-   lane that frees up first, so the quoted time is the time this kitchen can
-   actually keep — and it grows as the queue grows.
+   The kitchen is simulated as a fixed number of parallel stations (the restaurant
+   sets that number in the dashboard). Every ticket carries work in minutes,
+   derived from each dish's prep time. A new order is dropped into the same queue
+   as the orders already cooking, on the station that frees up first, so the
+   quoted time is the time this kitchen can actually keep — and it grows as the
+   queue grows.
 
    When the queue cannot serve an order inside the promise ceiling, the site
    stops promising "now" and offers the next realistic slots instead. */
@@ -13,8 +14,14 @@ SUFRA.engine = (function () {
 
   const K = () => SUFRA.kitchen;
 
+  function stationsOf(state) {
+    const n = state && state.stations ? parseInt(state.stations, 10) : K().stations;
+    return Math.max(K().minStations, Math.min(K().maxStations, n || K().stations));
+  }
+
   function itemWork(line) {
-    const prep = line.prep != null ? line.prep : (SUFRA.item(line.id) ? SUFRA.item(line.id).prep : 8);
+    const it = SUFRA.item(line.id);
+    const prep = line.prep != null ? line.prep : (it ? it.prep : 8);
     return prep + Math.max(0, (line.qty || 1) - 1) * K().batchExtraMin;
   }
 
@@ -42,9 +49,9 @@ SUFRA.engine = (function () {
     return out.sort((a, b) => a.startAt - b.startAt);
   }
 
-  /* run the lanes forward; returns lane finish times */
-  function simulate(tickets, now) {
-    const lanes = new Array(K().lanes).fill(now);
+  /* run the stations forward; returns station finish times */
+  function simulate(tickets, now, stations) {
+    const lanes = new Array(stations || K().stations).fill(now);
     tickets.forEach(t => {
       let lane = 0;
       for (let i = 1; i < lanes.length; i++) if (lanes[i] < lanes[lane]) lane = i;
@@ -67,42 +74,42 @@ SUFRA.engine = (function () {
   /* quote a candidate order: when the food is ready, when it reaches the door */
   function quote(state, cand, startAt) {
     const now = Date.now();
+    const stations = stationsOf(state);
     const work = ticketWork(cand.items);
     const tickets = queue(state, now).concat([{ order: cand, startAt: startAt, work, live: true, cand: true }])
       .sort((a, b) => a.startAt - b.startAt);
-    const sim = simulate(tickets, now);
+    const sim = simulate(tickets, now, stations);
     const mine = sim.tickets.find(t => t.cand);
     const travel = travelMin(state, cand);
     const readyAt = mine.finish;
     const etaAt = readyAt + travel * 60000;
     return {
-      startAt,
-      readyAt,
-      etaAt,
+      startAt, readyAt, etaAt,
       waitMin: Math.max(0, Math.round((mine.start - now) / 60000)),
       cookMin: Math.round(work),
       travelMin: travel,
       etaMin: Math.max(1, Math.round((etaAt - now) / 60000)),
-      lane: mine.lane + 1
+      station: mine.lane + 1,
+      stations
     };
   }
 
   /* what the kitchen looks like right now */
   function load(state) {
     const now = Date.now();
+    const stations = stationsOf(state);
     const q = queue(state, now);
-    const sim = simulate(q.map(t => ({ ...t })), now);
+    const sim = simulate(q.map(t => ({ ...t })), now, stations);
     const active = q.filter(t => t.live);
     const queuedMin = Math.round(q.reduce((s, t) => s + t.work, 0));
-    const horizon = K().horizonMin * K().lanes;
+    const horizon = K().horizonMin * stations;
     const loadPct = Math.min(1.4, queuedMin / horizon);
     const nextFree = Math.min.apply(null, sim.lanes);
     const laneState = sim.lanes.map(ts => Math.max(0, Math.round((ts - now) / 60000)));
     return {
       tickets: active.length,
       allTickets: q.length,
-      queuedMin,
-      loadPct,
+      queuedMin, loadPct, stations,
       nextFreeMin: Math.max(0, Math.round((nextFree - now) / 60000)),
       lanes: laneState,
       busy: loadPct >= K().loadWarn
@@ -135,10 +142,9 @@ SUFRA.engine = (function () {
 
   /* remaining minutes on a ticket, for the kitchen screen */
   function remaining(order) {
-    const now = Date.now();
     const work = ticketWork(order.items);
     const started = order.status === 'preparing' ? (order.events.preparing || order.at) : order.at;
-    const elapsed = (now - started) / 60000;
+    const elapsed = (Date.now() - started) / 60000;
     return {
       total: Math.round(work),
       left: Math.max(0, Math.round(work - elapsed)),
@@ -147,5 +153,5 @@ SUFRA.engine = (function () {
     };
   }
 
-  return { itemWork, ticketWork, queue, simulate, quote, load, nowQuote, slots, remaining, travelMin };
+  return { itemWork, ticketWork, queue, simulate, quote, load, nowQuote, slots, remaining, travelMin, stationsOf };
 })();
