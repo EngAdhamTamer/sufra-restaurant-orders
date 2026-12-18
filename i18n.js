@@ -117,7 +117,7 @@ SUFRA.i18n = (function () {
     'cart.foot.now':    { en: 'We start right away · arrival {t}', ar: 'هنبدأ فورًا · وقت الوصول {t}' },
     'cart.foot.slot':   { en: 'We start cooking {t}', ar: 'هنبدأ التحضير {t}' },
     'err.name':         { en: 'Please write your name first', ar: 'اكتب اسمك الأول' },
-    'err.phone':        { en: 'A mobile number is 11 digits and starts with 01', ar: 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 01' },
+    'err.phone':        { en: 'A mobile number is 11 digits and starts with 01. The demo accounts use 000000001 to 000000008, which is a demo identifier and not a phone.', ar: 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 01. حسابات النموذج بتستخدم 000000001 لـ 000000008، وده معرّف تجريبي مش رقم تليفون.' },
     'err.street':       { en: 'Add the street and building for delivery', ar: 'اكتب الشارع والعمارة للتوصيل' },
     'err.busy':         { en: 'The kitchen is past capacity. Schedule the order into the next slot.', ar: 'المطبخ مشغول فوق طاقته، جدول الطلب لأقرب ميعاد' },
     'err.slot':         { en: 'Pick a slot for the order', ar: 'اختار ميعاد للطلب' },
